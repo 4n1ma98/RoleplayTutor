@@ -378,6 +378,13 @@
       </IconBase>
     );
 
+    const CornerDownLeft = ({ className }) => (
+      <IconBase className={className}>
+        <polyline points="9 10 4 15 9 20" />
+        <path d="M20 4v7a4 4 0 0 1-4 4H4" />
+      </IconBase>
+    );
+
     const CEFR_LEVELS = [
       {
         id: 'A1',
@@ -441,7 +448,23 @@
         setting: 'A cozy artisan coffee shop in Seattle during a busy morning rush.',
         aiRole: 'Friendly and energetic barista',
         userRole: 'Customer looking for a customized drink and a pastry',
-        objective: 'Order a specific coffee with milk alternatives, ask about ingredients, and pay.'
+        objective: 'Order a specific coffee with milk alternatives, ask about ingredients, and pay.',
+        initialMessage: 'Good morning! Welcome to our coffee shop. What can I get started for you today?',
+        initialMessageTranslationEs: '¡Buenos días! Bienvenido a nuestra cafetería. ¿Qué te puedo preparar hoy?',
+        initialHints: [
+          {
+            text: 'Hi! Can I get a medium latte with oat milk, please?',
+            translationEs: '¡Hola! ¿Me das un latte mediano con leche de avena, por favor?'
+          },
+          {
+            text: 'Good morning! Do you have any dairy-free milk options?',
+            translationEs: '¡Buenos días! ¿Tienen opciones de leche sin lácteos?'
+          },
+          {
+            text: 'Hello! What pastries do you recommend today?',
+            translationEs: '¡Hola! ¿Qué panes o postres recomiendas hoy?'
+          }
+        ]
       },
       {
         id: 'tech-interview',
@@ -452,7 +475,23 @@
         setting: 'A modern tech company video interview for a Software Engineer position.',
         aiRole: 'Senior Engineering Manager',
         userRole: 'Candidate interviewing for the role',
-        objective: 'Introduce your background, explain a technical challenge you solved, and ask a smart question.'
+        objective: 'Introduce your background, explain a technical challenge you solved, and ask a smart question.',
+        initialMessage: 'Thanks for joining today! Could you start by telling me a bit about your background as a developer?',
+        initialMessageTranslationEs: '¡Gracias por conectarte hoy! ¿Podrías empezar contándome un poco sobre tu experiencia como desarrollador?',
+        initialHints: [
+          {
+            text: 'Thank you for having me! I have three years of experience building web applications.',
+            translationEs: '¡Gracias por invitarme! Tengo tres años de experiencia creando aplicaciones web.'
+          },
+          {
+            text: 'Sure! I mainly work with frontend and backend APIs to solve business problems.',
+            translationEs: '¡Claro! Trabajo principalmente con frontend y APIs de backend para resolver problemas de negocio.'
+          },
+          {
+            text: 'I am excited to be here. Recently, I led a project that improved app performance.',
+            translationEs: 'Estoy emocionado de estar aquí. Recientemente lideré un proyecto que mejoró el rendimiento de una app.'
+          }
+        ]
       },
       {
         id: 'airport-checkin',
@@ -463,7 +502,23 @@
         setting: 'International departures counter at London Heathrow Airport.',
         aiRole: 'Airline check-in agent',
         userRole: 'Traveler with slightly overweight luggage',
-        objective: 'Check in your bag, resolve the weight issue, and request a window seat.'
+        objective: 'Check in your bag, resolve the weight issue, and request a window seat.',
+        initialMessage: 'Hello! May I see your passport and booking confirmation? Are you checking any bags today?',
+        initialMessageTranslationEs: '¡Hola! ¿Puedo ver tu pasaporte y confirmación de reserva? ¿Vas a documentar alguna maleta hoy?',
+        initialHints: [
+          {
+            text: 'Here is my passport. Yes, I would like to check in this suitcase.',
+            translationEs: 'Aquí está mi pasaporte. Sí, me gustaría documentar esta maleta.'
+          },
+          {
+            text: 'Hi! Here are my documents. Also, is there a window seat available?',
+            translationEs: '¡Hola! Aquí están mis documentos. Además, ¿hay algún asiento junto a la ventana disponible?'
+          },
+          {
+            text: 'Good morning. I have one bag to check, though it might be a little heavy.',
+            translationEs: 'Buenos días. Tengo una maleta para documentar, aunque podría estar un poco pesada.'
+          }
+        ]
       },
       {
         id: 'doctors-visit',
@@ -474,7 +529,23 @@
         setting: 'A walk-in medical clinic consultation room.',
         aiRole: 'Empathetic general practitioner (Doctor)',
         userRole: 'Patient experiencing seasonal allergies or a mild cold',
-        objective: 'Describe your symptoms clearly, mention how long you have felt unwell, and understand the prescription.'
+        objective: 'Describe your symptoms clearly, mention how long you have felt unwell, and understand the prescription.',
+        initialMessage: 'Hello, please have a seat. What brings you into the clinic today?',
+        initialMessageTranslationEs: 'Hola, por favor toma asiento. ¿Qué te trae hoy a la clínica?',
+        initialHints: [
+          {
+            text: 'Hi Doctor. I have had a sore throat and a runny nose for three days.',
+            translationEs: 'Hola doctor. He tenido dolor de garganta y congestión nasal desde hace tres días.'
+          },
+          {
+            text: 'I have been sneezing a lot and feeling tired since Monday.',
+            translationEs: 'He estado estornudando mucho y sintiéndome cansado desde el lunes.'
+          },
+          {
+            text: 'I think I have seasonal allergies because my eyes are very itchy.',
+            translationEs: 'Creo que tengo alergias estacionales porque me pican mucho los ojos.'
+          }
+        ]
       },
       {
         id: 'hotel-complaint',
@@ -485,7 +556,23 @@
         setting: 'Front desk of a 4-star boutique hotel in New York late at night.',
         aiRole: 'Polite night-shift hotel receptionist',
         userRole: 'Guest whose room air conditioning is noisy and broken',
-        objective: 'Politely explain the issue, request a room change or technician, and confirm breakfast hours.'
+        objective: 'Politely explain the issue, request a room change or technician, and confirm breakfast hours.',
+        initialMessage: 'Good evening! Welcome to the front desk. How can I assist you tonight?',
+        initialMessageTranslationEs: '¡Buenas noches! Bienvenido a la recepción. ¿En qué puedo ayudarte esta noche?',
+        initialHints: [
+          {
+            text: 'Hi, I am staying in room 402 and the air conditioning is very noisy.',
+            translationEs: 'Hola, me estoy hospedando en la habitación 402 y el aire acondicionado hace mucho ruido.'
+          },
+          {
+            text: 'Excuse me, the AC in my room stopped working. Could someone check it?',
+            translationEs: 'Disculpa, el aire acondicionado de mi habitación dejó de funcionar. ¿Podría alguien revisarlo?'
+          },
+          {
+            text: 'Good evening. Is it possible to switch to a quieter room tonight?',
+            translationEs: 'Buenas noches. ¿Es posible cambiarme a una habitación más silenciosa esta noche?'
+          }
+        ]
       },
       {
         id: 'startup-pitch',
@@ -496,9 +583,38 @@
         setting: 'An elevator ride and lounge chat at a Silicon Valley demo day.',
         aiRole: 'Skeptical but curious Venture Capital investor',
         userRole: 'Startup founder pitching an AI productivity product',
-        objective: 'Deliver a compelling 30-second pitch, explain your target market, and handle a tough question.'
+        objective: 'Deliver a compelling 30-second pitch, explain your target market, and handle a tough question.',
+        initialMessage: 'Nice to meet you! I saw your demo tag—give me your quick pitch. What problem are you solving?',
+        initialMessageTranslationEs: '¡Mucho gusto! Vi tu acreditación de demo: dame tu presentación rápida. ¿Qué problema están resolviendo?',
+        initialHints: [
+          {
+            text: 'We built an AI assistant that saves remote teams five hours of meeting notes every week.',
+            translationEs: 'Creamos un asistente de IA que ahorra a equipos remotos cinco horas de notas de reuniones cada semana.'
+          },
+          {
+            text: 'Our product helps small businesses automate customer support in under ten minutes.',
+            translationEs: 'Nuestro producto ayuda a pequeñas empresas a automatizar el soporte al cliente en menos de diez minutos.'
+          },
+          {
+            text: 'We are tackling workflow overload with an app that organizes tasks automatically.',
+            translationEs: 'Estamos atacando la sobrecarga laboral con una app que organiza tareas automáticamente.'
+          }
+        ]
       }
     ];
+
+    /**
+     * Normalize recommendation hints for backwards compatibility (plain string or { text, translationEs })
+     */
+    function normalizeHint(hint) {
+      if (typeof hint === 'string') {
+        return { text: hint, translationEs: '' };
+      }
+      return {
+        text: hint && typeof hint.text === 'string' ? hint.text : '',
+        translationEs: hint && typeof hint.translationEs === 'string' ? hint.translationEs : ''
+      };
+    }
 
     /**
      * Helpers for safe scenario serialization (strips React component functions before IDB/JSON storage)
@@ -1171,10 +1287,16 @@
       const [isTutorThinking, setIsTutorThinking] = useState(false);
       const [currentHints, setCurrentHints] = useState([]);
       const [showHints, setShowHints] = useState(false); // Closed by default
+      const [expandedMsgTranslations, setExpandedMsgTranslations] = useState({});
+      const [expandedHintTranslations, setExpandedHintTranslations] = useState({});
+      const [translatingKeys, setTranslatingKeys] = useState({});
       const [feedbackLang, setFeedbackLang] = useState(
         () => PersistenceEngine.loadUiPrefs().feedbackLang || 'es'
       ); // 'es' | 'en'
       const [errorMessage, setErrorMessage] = useState('');
+
+      // Click-to-translate enabled exclusively for CEFR levels A1, A2, and B1
+      const isTranslationLevel = ['A1', 'A2', 'B1'].includes(selectedLevel.id);
 
       // Multi-Layer Persistence & Saved Chats Menu State (local-first instant hydration)
       const [savedChats, setSavedChats] = useState(() => PersistenceEngine.readMirrorSync().chats);
@@ -1303,6 +1425,9 @@
         setCurrentHints(Array.isArray(chat.currentHints) ? chat.currentHints : []);
         setXp(typeof chat.xp === 'number' ? chat.xp : 0);
         setShowHints(false);
+        setExpandedMsgTranslations({});
+        setExpandedHintTranslations({});
+        setTranslatingKeys({});
         setErrorMessage('');
         setApiKeyAuthError(false);
         setView('chat');
@@ -1541,6 +1666,137 @@
         setErrorMessage(defaultFallbackMessage);
       };
 
+      // On-demand Spanish translation fallback for older persisted chats or missing translationEs
+      const translatePhraseOnDemand = async (englishText) => {
+        if (!apiKey) {
+          setShowApiKeyModal(true);
+          return '';
+        }
+        const payload = {
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                {
+                  text: `Translate the following English conversational phrase into natural, clear Spanish:\n"${englishText}"`
+                }
+              ]
+            }
+          ],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            responseSchema: {
+              type: 'OBJECT',
+              properties: {
+                translationEs: {
+                  type: 'STRING',
+                  description: 'Natural Spanish translation of the English phrase.'
+                }
+              },
+              required: ['translationEs']
+            }
+          }
+        };
+        const res = await callGeminiWithBackoff(payload, apiKey);
+        return res?.translationEs || '';
+      };
+
+      // Toggle Spanish translation on a tutor message (A1, A2, B1 only)
+      const handleToggleMessageTranslation = async (msg) => {
+        if (!isTranslationLevel) return;
+        const msgKey = `msg-${msg.id}`;
+        const isCurrentlyOpen = Boolean(expandedMsgTranslations[msg.id]);
+
+        if (isCurrentlyOpen) {
+          setExpandedMsgTranslations((prev) => ({ ...prev, [msg.id]: false }));
+          return;
+        }
+
+        setExpandedMsgTranslations((prev) => ({ ...prev, [msg.id]: true }));
+
+        if (msg.translationEs && msg.translationEs.trim()) return;
+        if (translatingKeys[msgKey]) return;
+
+        setTranslatingKeys((prev) => ({ ...prev, [msgKey]: true }));
+        try {
+          const translated = await translatePhraseOnDemand(msg.text);
+          if (translated) {
+            setMessages((prev) => {
+              const updated = prev.map((m) =>
+                m.id === msg.id ? { ...m, translationEs: translated } : m
+              );
+              if (activeChatId) {
+                const existing = savedChats.find((c) => c.id === activeChatId);
+                persistChatIncrementally({
+                  id: activeChatId,
+                  createdAt: existing?.createdAt || Date.now(),
+                  updatedAt: Date.now(),
+                  levelId: selectedLevel.id,
+                  scenario: selectedScenario,
+                  messages: updated,
+                  currentHints,
+                  xp
+                });
+              }
+              return updated;
+            });
+          }
+        } catch (err) {
+          handleApiError(err, 'No se pudo traducir la frase en este momento.');
+        } finally {
+          setTranslatingKeys((prev) => ({ ...prev, [msgKey]: false }));
+        }
+      };
+
+      // Toggle Spanish translation on a recommendation hint (A1, A2, B1 only)
+      const handleToggleHintTranslation = async (rawHint, idx) => {
+        if (!isTranslationLevel) return;
+        const hintObj = normalizeHint(rawHint);
+        const hintKey = `hint-${idx}`;
+        const isCurrentlyOpen = Boolean(expandedHintTranslations[idx]);
+
+        if (isCurrentlyOpen) {
+          setExpandedHintTranslations((prev) => ({ ...prev, [idx]: false }));
+          return;
+        }
+
+        setExpandedHintTranslations((prev) => ({ ...prev, [idx]: true }));
+
+        if (hintObj.translationEs && hintObj.translationEs.trim()) return;
+        if (translatingKeys[hintKey]) return;
+
+        setTranslatingKeys((prev) => ({ ...prev, [hintKey]: true }));
+        try {
+          const translated = await translatePhraseOnDemand(hintObj.text);
+          if (translated) {
+            setCurrentHints((prev) => {
+              const updated = prev.map((h, i) => {
+                const norm = normalizeHint(h);
+                return i === idx ? { ...norm, translationEs: translated } : norm;
+              });
+              if (activeChatId) {
+                const existing = savedChats.find((c) => c.id === activeChatId);
+                persistChatIncrementally({
+                  id: activeChatId,
+                  createdAt: existing?.createdAt || Date.now(),
+                  updatedAt: Date.now(),
+                  levelId: selectedLevel.id,
+                  scenario: selectedScenario,
+                  messages,
+                  currentHints: updated,
+                  xp
+                });
+              }
+              return updated;
+            });
+          }
+        } catch (err) {
+          handleApiError(err, 'No se pudo traducir la sugerencia en este momento.');
+        } finally {
+          setTranslatingKeys((prev) => ({ ...prev, [hintKey]: false }));
+        }
+      };
+
       // Generate a Custom or Random Dynamic Scenario via Gemini API
       const handleGenerateDynamicScenario = async (isRandom = false) => {
         if (!apiKey) {
@@ -1618,6 +1874,9 @@
         setMessages([]);
         setCurrentHints([]);
         setShowHints(false);
+        setExpandedMsgTranslations({});
+        setExpandedHintTranslations({});
+        setTranslatingKeys({});
         setXp(0);
         setErrorMessage('');
         setApiKeyAuthError(false);
@@ -1635,13 +1894,13 @@ Your Character Role: ${selectedScenario.aiRole}
 Student's Role: ${selectedScenario.userRole}
 Student's Objective: ${selectedScenario.objective}
 
-Start the conversation in character with a welcoming, realistic opening line tailored strictly to the ${selectedLevel.id} level. Also provide 3 natural reply hints that the student could say next at the ${selectedLevel.id} level.`;
+Start the conversation in character with a welcoming, realistic opening line tailored strictly to the ${selectedLevel.id} level. Provide a natural Spanish translation of your opening line in replyTranslationEs. Also provide 3 natural reply hints as objects with { text, translationEs } that the student could say next at the ${selectedLevel.id} level.`;
 
         const payload = {
           contents: [
             {
               role: 'user',
-              parts: [{ text: 'Begin the roleplay now with your opening line and 3 reply hints.' }]
+              parts: [{ text: 'Begin the roleplay now with your opening line, Spanish translation, and 3 reply hints with Spanish translations.' }]
             }
           ],
           systemInstruction: { parts: [{ text: systemInstruction }] },
@@ -1654,10 +1913,21 @@ Start the conversation in character with a welcoming, realistic opening line tai
                   type: 'STRING',
                   description: 'In-character opening line in English adapted to the CEFR level.'
                 },
+                replyTranslationEs: {
+                  type: 'STRING',
+                  description: 'Natural Spanish translation of tutorReply.'
+                },
                 replyHints: {
                   type: 'ARRAY',
-                  items: { type: 'STRING' },
-                  description: '3 context-aware reply suggestions for the student at their CEFR level.'
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      text: { type: 'STRING', description: 'Suggested English reply.' },
+                      translationEs: { type: 'STRING', description: 'Natural Spanish translation of the suggested reply.' }
+                    },
+                    required: ['text', 'translationEs']
+                  },
+                  description: '3 context-aware reply suggestions with Spanish translations for the student at their CEFR level.'
                 },
                 keyVocabulary: {
                   type: 'ARRAY',
@@ -1673,7 +1943,7 @@ Start the conversation in character with a welcoming, realistic opening line tai
                   description: '1-2 useful vocabulary words or phrases from the tutor reply.'
                 }
               },
-              required: ['tutorReply', 'replyHints', 'keyVocabulary']
+              required: ['tutorReply', 'replyTranslationEs', 'replyHints', 'keyVocabulary']
             }
           }
         };
@@ -1684,10 +1954,13 @@ Start the conversation in character with a welcoming, realistic opening line tai
             id: `msg-${Date.now()}`,
             sender: 'tutor',
             text: result.tutorReply,
+            translationEs: result.replyTranslationEs || '',
             vocabulary: result.keyVocabulary || []
           };
           const nextMessages = [openingMsg];
-          const nextHints = result.replyHints || [];
+          const nextHints = Array.isArray(result.replyHints)
+            ? result.replyHints.map(normalizeHint)
+            : [];
           setMessages(nextMessages);
           setCurrentHints(nextHints);
 
@@ -1747,6 +2020,7 @@ Start the conversation in character with a welcoming, realistic opening line tai
         setUserInput('');
         setCurrentHints([]);
         setShowHints(false);
+        setExpandedHintTranslations({});
         setIsTutorThinking(true);
         setErrorMessage('');
         setApiKeyAuthError(false);
@@ -1774,8 +2048,8 @@ Student's Objective: ${selectedScenario.objective}
 For the student's latest message:
 1. Evaluate grammar, spelling, word choice, and naturalness according to CEFR ${selectedLevel.id} expectations.
 2. Provide a corrected version (or confirm it's already great), a more natural native-like phrasing alternative, and clear explanations in BOTH Spanish and English.
-3. Reply in character to move the roleplay forward naturally at the ${selectedLevel.id} level.
-4. Provide 3 helpful context-aware reply hints for the student's next turn.
+3. Reply in character to move the roleplay forward naturally at the ${selectedLevel.id} level, and include a natural Spanish translation in replyTranslationEs.
+4. Provide 3 helpful context-aware reply hints as objects { text, translationEs } for the student's next turn.
 5. Extract 1-2 useful vocabulary items from this exchange.`;
 
         const contents = updatedHistory.map((m) => ({
@@ -1794,6 +2068,10 @@ For the student's latest message:
                 tutorReply: {
                   type: 'STRING',
                   description: 'In-character response in English matching the CEFR level.'
+                },
+                replyTranslationEs: {
+                  type: 'STRING',
+                  description: 'Natural Spanish translation of tutorReply.'
                 },
                 feedback: {
                   type: 'OBJECT',
@@ -1843,8 +2121,15 @@ For the student's latest message:
                 },
                 replyHints: {
                   type: 'ARRAY',
-                  items: { type: 'STRING' },
-                  description: '3 context-aware reply hints tailored to the CEFR level.'
+                  items: {
+                    type: 'OBJECT',
+                    properties: {
+                      text: { type: 'STRING', description: 'Suggested English reply.' },
+                      translationEs: { type: 'STRING', description: 'Natural Spanish translation of the suggested reply.' }
+                    },
+                    required: ['text', 'translationEs']
+                  },
+                  description: '3 context-aware reply hints with Spanish translations tailored to the CEFR level.'
                 },
                 keyVocabulary: {
                   type: 'ARRAY',
@@ -1859,7 +2144,7 @@ For the student's latest message:
                   }
                 }
               },
-              required: ['tutorReply', 'feedback', 'replyHints', 'keyVocabulary']
+              required: ['tutorReply', 'replyTranslationEs', 'feedback', 'replyHints', 'keyVocabulary']
             }
           }
         };
@@ -1871,7 +2156,9 @@ For the student's latest message:
           const nextXp = currentXpSnapshot + earnedXp;
           setXp(nextXp);
 
-          const nextHints = result.replyHints || [];
+          const nextHints = Array.isArray(result.replyHints)
+            ? result.replyHints.map(normalizeHint)
+            : [];
           const nextMessages = [
             ...updatedHistory.map((msg) =>
               msg.id === userMsgId ? { ...msg, feedback: result.feedback, earnedXp } : msg
@@ -1880,6 +2167,7 @@ For the student's latest message:
               id: `tutor-${Date.now()}`,
               sender: 'tutor',
               text: result.tutorReply,
+              translationEs: result.replyTranslationEs || '',
               vocabulary: result.keyVocabulary || []
             }
           ];
@@ -1950,16 +2238,22 @@ For the student's latest message:
       }, [messages]);
 
       return (
-        <div className="min-h-screen bg-[#F8FAFC] text-slate-800 font-sans selection:bg-indigo-100 selection:text-indigo-900">
+        <div
+          className={`bg-[#F8FAFC] text-slate-800 font-sans selection:bg-indigo-100 selection:text-indigo-900 ${
+            view === 'chat'
+              ? 'h-[100dvh] max-h-[100dvh] overflow-hidden flex flex-col'
+              : 'min-h-screen'
+          }`}
+        >
           {/* Top Navigation Bar */}
-          <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
-              <div className="flex items-center gap-2.5 shrink-0">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm">
-                  <Compass className="w-5 h-5" />
+          <header className="shrink-0 sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+            <div className="max-w-5xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+              <div className="flex items-center gap-2 shrink-0 min-w-0">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                  <Compass className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-none">
+                <div className="min-w-0">
+                  <h1 className="text-sm sm:text-lg font-bold tracking-tight text-slate-900 leading-none truncate">
                     FluentRole <span className="text-indigo-600">AI</span>
                   </h1>
                   <p className="text-[11px] text-slate-500 mt-0.5 hidden sm:block">
@@ -1969,7 +2263,7 @@ For the student's latest message:
               </div>
 
               {/* Center: 3-Line Menu Button for Saved Chats */}
-              <div className="relative flex items-center justify-center" ref={chatsMenuRef}>
+              <div className="relative flex items-center justify-center shrink-0" ref={chatsMenuRef}>
                 <button
                   type="button"
                   onClick={() => {
@@ -1978,15 +2272,15 @@ For the student's latest message:
                   }}
                   aria-expanded={showChatsMenu}
                   title="Historial de chats guardados"
-                  className={`relative p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
+                  className={`relative p-1.5 sm:p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
                     showChatsMenu
                       ? 'bg-indigo-50 text-indigo-700 border-indigo-200 shadow-xs'
                       : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-transparent'
                   }`}
                 >
-                  <Menu className="w-5 h-5" />
+                  <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
                   {savedChats.length > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
+                    <span className="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-1 rounded-full bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center shadow-xs">
                       {savedChats.length}
                     </span>
                   )}
@@ -2186,13 +2480,13 @@ For the student's latest message:
               </div>
 
               {/* Right Controls: API Key Button, Feedback Language Toggle, XP Counter & Summary */}
-              <div className="flex items-center gap-1.5 sm:gap-2.5">
+              <div className="flex items-center gap-1 sm:gap-2 shrink-0">
                 {/* Subtle API Key Configuration Button */}
                 <button
                   type="button"
                   onClick={openApiKeySettings}
                   title="Configurar API Key de Google AI Studio"
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                     apiKey
                       ? 'bg-slate-100 hover:bg-slate-200/80 text-slate-700 border-transparent'
                       : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'
@@ -2201,7 +2495,7 @@ For the student's latest message:
                   <KeyRound
                     className={`w-3.5 h-3.5 ${apiKey ? 'text-emerald-600' : 'text-amber-600'}`}
                   />
-                  <span className="hidden xs:inline sm:inline">API Key</span>
+                  <span className="hidden sm:inline">API Key</span>
                 </button>
 
                 {/* Feedback Language Switch */}
@@ -2215,15 +2509,16 @@ For the student's latest message:
                     })
                   }
                   title="Cambiar idioma de las explicaciones"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Languages className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>Tips: {feedbackLang === 'es' ? 'ES' : 'EN'}</span>
+                  <Languages className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <span className="hidden sm:inline">Tips:</span>
+                  <span>{feedbackLang === 'es' ? 'ES' : 'EN'}</span>
                 </button>
 
                 {view === 'chat' && (
                   <>
-                    <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                    <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                       <span>{xp} XP</span>
                     </div>
@@ -2231,9 +2526,9 @@ For the student's latest message:
                     <button
                       type="button"
                       onClick={() => setShowSummary(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-all cursor-pointer whitespace-nowrap"
                     >
-                      <Trophy className="w-3.5 h-3.5" />
+                      <Trophy className="w-3.5 h-3.5 shrink-0" />
                       <span>Resumen</span>
                     </button>
                   </>
@@ -2491,49 +2786,53 @@ For the student's latest message:
 
           {/* VIEW 2: INTERACTIVE ROLEPLAY CHAT */}
           {view === 'chat' && (
-            <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 flex flex-col h-[calc(100vh-4rem)]">
-              {/* Scenario Context Banner */}
-              <div className="bg-white rounded-2xl p-3.5 mb-3 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0">
-                <div className="flex items-center gap-3 min-w-0">
-                  <button
-                    type="button"
-                    onClick={() => setView('setup')}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer shrink-0"
-                  >
-                    ← Cambiar
-                  </button>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${selectedLevel.color}`}
-                      >
-                        {selectedLevel.id}
-                      </span>
-                      <h2 className="text-sm font-bold text-slate-900 truncate">
-                        {selectedScenario.title}
-                      </h2>
+            <div className="flex-1 min-h-0 w-full max-w-4xl mx-auto flex flex-col overflow-hidden">
+              {/* Scenario Context Banner (fixed at top of chat view) */}
+              <div className="shrink-0 px-3 sm:px-6 pt-3 pb-2">
+                <div className="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => setView('setup')}
+                      className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors cursor-pointer shrink-0"
+                    >
+                      ← Cambiar
+                    </button>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`px-2 py-0.5 rounded-md text-[11px] font-bold border shrink-0 ${selectedLevel.color}`}
+                        >
+                          {selectedLevel.id}
+                        </span>
+                        <h2 className="text-sm font-bold text-slate-900 truncate">
+                          {selectedScenario.title}
+                        </h2>
+                      </div>
+                      <p className="text-xs text-slate-500 truncate mt-0.5">
+                        <strong className="text-slate-700">Objetivo:</strong>{' '}
+                        {selectedScenario.objective}
+                      </p>
                     </div>
-                    <p className="text-xs text-slate-500 truncate mt-0.5">
-                      <strong className="text-slate-700">Objetivo:</strong>{' '}
-                      {selectedScenario.objective}
-                    </p>
                   </div>
-                </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-center">
-                  <span className="sm:hidden px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-                    {xp} XP
-                  </span>
-                  <span className="text-[11px] font-medium text-slate-400 hidden md:inline">
-                    Tutor: {selectedScenario.aiRole}
-                  </span>
+                  <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                    <span className="md:hidden px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+                      {xp} XP
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-400 hidden md:inline">
+                      Tutor: {selectedScenario.aiRole}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              {/* Messages Scroll Area */}
-              <div className="flex-1 overflow-y-auto space-y-4 pr-1 pb-4">
+              {/* Messages Scroll Area (ONLY scrollable region in chat view) */}
+              <div className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 space-y-4 pb-4">
                 {messages.map((msg) => {
                   const isTutor = msg.sender === 'tutor';
+                  const isMsgTranslationOpen = Boolean(expandedMsgTranslations[msg.id]);
+                  const isMsgTranslating = Boolean(translatingKeys[`msg-${msg.id}`]);
 
                   return (
                     <div
@@ -2549,7 +2848,56 @@ For the student's latest message:
                         }`}
                       >
                         <div className="flex items-start justify-between gap-3">
-                          <p className="text-sm sm:text-[15px] leading-relaxed">{msg.text}</p>
+                          <div className="min-w-0 flex-1">
+                            {isTutor && isTranslationLevel ? (
+                              <div
+                                role="button"
+                                tabIndex={0}
+                                onClick={() => handleToggleMessageTranslation(msg)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    handleToggleMessageTranslation(msg);
+                                  }
+                                }}
+                                title={
+                                  isMsgTranslationOpen
+                                    ? 'Ocultar traducción en español'
+                                    : 'Toca para ver en español'
+                                }
+                                className="cursor-pointer group rounded-xl -m-1 p-1 hover:bg-slate-50/90 transition-colors"
+                              >
+                                <p className="text-sm sm:text-[15px] leading-relaxed">
+                                  {msg.text}
+                                </p>
+                                {!isMsgTranslationOpen && (
+                                  <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-medium text-slate-400 group-hover:text-indigo-500 transition-colors">
+                                    <Languages className="w-3 h-3" />
+                                    <span>Toca para ver en español</span>
+                                  </span>
+                                )}
+                                {isMsgTranslationOpen && (
+                                  <div className="mt-2 px-2.5 py-2 rounded-xl bg-indigo-50/60 border border-indigo-100/90 text-xs text-slate-700 leading-relaxed">
+                                    {isMsgTranslating ? (
+                                      <span className="inline-flex items-center gap-1.5 text-indigo-600 font-medium">
+                                        <RefreshCw className="w-3 h-3 animate-spin" />
+                                        Traduciendo al español...
+                                      </span>
+                                    ) : (
+                                      <span>
+                                        <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 mr-1.5">
+                                          ES:
+                                        </span>
+                                        {msg.translationEs || 'Traducción no disponible.'}
+                                      </span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            ) : (
+                              <p className="text-sm sm:text-[15px] leading-relaxed">{msg.text}</p>
+                            )}
+                          </div>
 
                           {isTutor && (
                             <button
@@ -2700,15 +3048,16 @@ For the student's latest message:
                 <div ref={chatEndRef} />
               </div>
 
-              {/* Collapsible Accordion Box for Context-Aware Reply Hints (Closed by default) */}
-              {currentHints.length > 0 && !isTutorThinking && (
-                <div className="mb-2.5 shrink-0">
+              {/* Sticky / Fixed Bottom Dock: Collapsible Suggestions + Input Bar */}
+              <div className="shrink-0 sticky bottom-0 z-20 bg-white/95 backdrop-blur border-t border-slate-100 px-3 sm:px-6 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] space-y-2">
+                {/* Collapsible Accordion Box for Context-Aware Reply Hints (Closed by default) */}
+                {currentHints.length > 0 && !isTutorThinking && (
                   <div className="bg-white border border-slate-200/90 rounded-2xl shadow-2xs overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setShowHints((prev) => !prev)}
                       aria-expanded={showHints}
-                      className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition-colors cursor-pointer"
+                      className="w-full px-3.5 py-2 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-600">
                         <Lightbulb className="w-3.5 h-3.5 text-amber-500 shrink-0" />
@@ -2717,7 +3066,7 @@ For the student's latest message:
                           {currentHints.length}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] font-medium text-indigo-600">
+                      <div className="flex items-center gap-1 text-[11px] font-medium text-indigo-600 shrink-0">
                         <span>{showHints ? 'Ocultar' : 'Mostrar'}</span>
                         <ChevronDown
                           className={`w-3.5 h-3.5 transition-transform duration-200 ${
@@ -2728,81 +3077,133 @@ For the student's latest message:
                     </button>
 
                     {showHints && (
-                      <div className="px-3 pb-3 pt-1 border-t border-slate-100 flex flex-wrap gap-2 bg-slate-50/40 max-h-40 overflow-y-auto">
-                        {currentHints.map((hint, idx) => (
-                          <div
-                            key={idx}
-                            className="inline-flex items-center bg-white border border-indigo-100 hover:border-indigo-300 rounded-xl shadow-2xs overflow-hidden transition-all"
-                          >
-                            <button
-                              type="button"
-                              onClick={() => setUserInput(hint)}
-                              className="px-3 py-1.5 text-xs text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/50 text-left transition-colors cursor-pointer"
+                      <div className="px-3 pb-3 pt-2 border-t border-slate-100 flex flex-col gap-2 bg-slate-50/40 max-h-[32dvh] overflow-y-auto">
+                        {isTranslationLevel && (
+                          <p className="text-[10px] text-slate-400 flex items-center gap-1 px-0.5">
+                            <Languages className="w-3 h-3 text-indigo-400 shrink-0" />
+                            <span>Toca una frase para ver su traducción o usa la flecha para escribirla</span>
+                          </p>
+                        )}
+                        {currentHints.map((rawHint, idx) => {
+                          const hintObj = normalizeHint(rawHint);
+                          const isHintTranslationOpen = Boolean(expandedHintTranslations[idx]);
+                          const isHintTranslating = Boolean(translatingKeys[`hint-${idx}`]);
+
+                          return (
+                            <div
+                              key={idx}
+                              className="bg-white border border-indigo-100 hover:border-indigo-300 rounded-xl shadow-2xs overflow-hidden transition-all"
                             >
-                              {hint}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => speakText(hint, `hint-${idx}`)}
-                              title="Escuchar sugerencia"
-                              className={`px-2 py-1.5 border-l border-slate-100 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 transition-colors cursor-pointer ${
-                                speakingId === `hint-${idx}` ? 'text-indigo-600 bg-indigo-50' : ''
-                              }`}
-                            >
-                              <Volume2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))}
+                              <div className="flex items-stretch">
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (isTranslationLevel) {
+                                      handleToggleHintTranslation(rawHint, idx);
+                                    } else {
+                                      setUserInput(hintObj.text);
+                                    }
+                                  }}
+                                  className="flex-1 px-3 py-2 text-xs text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/40 text-left transition-colors cursor-pointer leading-snug"
+                                >
+                                  {hintObj.text}
+                                </button>
+
+                                {isTranslationLevel && (
+                                  <button
+                                    type="button"
+                                    onClick={() => setUserInput(hintObj.text)}
+                                    title="Usar frase"
+                                    aria-label="Usar frase"
+                                    className="px-2.5 py-2 border-l border-slate-100 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 transition-colors cursor-pointer shrink-0 flex items-center justify-center"
+                                  >
+                                    <CornerDownLeft className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+
+                                <button
+                                  type="button"
+                                  onClick={() => speakText(hintObj.text, `hint-${idx}`)}
+                                  title="Escuchar sugerencia"
+                                  aria-label="Escuchar sugerencia"
+                                  className={`px-2.5 py-2 border-l border-slate-100 text-slate-500 hover:text-indigo-600 hover:bg-slate-50 transition-colors cursor-pointer shrink-0 flex items-center justify-center ${
+                                    speakingId === `hint-${idx}`
+                                      ? 'text-indigo-600 bg-indigo-50'
+                                      : ''
+                                  }`}
+                                >
+                                  <Volume2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+
+                              {isTranslationLevel && isHintTranslationOpen && (
+                                <div className="px-3 py-1.5 border-t border-indigo-50 bg-indigo-50/50 text-[11px] text-slate-600 leading-snug">
+                                  {isHintTranslating ? (
+                                    <span className="inline-flex items-center gap-1 text-indigo-600 font-medium">
+                                      <RefreshCw className="w-3 h-3 animate-spin" />
+                                      Traduciendo...
+                                    </span>
+                                  ) : (
+                                    <span>
+                                      <span className="font-bold text-indigo-600 mr-1">ES:</span>
+                                      {hintObj.translationEs || 'Traducción no disponible.'}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
-                </div>
-              )}
-
-              {/* Bottom Input Bar */}
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  handleSendMessage();
-                }}
-                className="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-2 shrink-0"
-              >
-                {speechSupported && (
-                  <button
-                    type="button"
-                    onClick={toggleListening}
-                    title={isListening ? 'Detener micrófono' : 'Hablar en inglés'}
-                    className={`p-3 rounded-xl transition-all cursor-pointer shrink-0 ${
-                      isListening
-                        ? 'bg-rose-100 text-rose-600 animate-pulse ring-2 ring-rose-400/40'
-                        : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-                    }`}
-                  >
-                    {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-                  </button>
                 )}
 
-                <input
-                  type="text"
-                  value={userInput}
-                  onChange={(e) => setUserInput(e.target.value)}
-                  placeholder={
-                    isListening
-                      ? 'Escuchando en inglés... habla ahora'
-                      : 'Escribe tu respuesta en inglés...'
-                  }
-                  className="flex-1 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
-                />
-
-                <button
-                  type="submit"
-                  disabled={!userInput.trim() || isTutorThinking}
-                  className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                {/* Bottom Input Bar */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    handleSendMessage();
+                  }}
+                  className="bg-white p-1.5 sm:p-2 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-1.5 sm:gap-2"
                 >
-                  <span className="hidden sm:inline">Enviar</span>
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
+                  {speechSupported && (
+                    <button
+                      type="button"
+                      onClick={toggleListening}
+                      title={isListening ? 'Detener micrófono' : 'Hablar en inglés'}
+                      className={`p-2.5 sm:p-3 rounded-xl transition-all cursor-pointer shrink-0 ${
+                        isListening
+                          ? 'bg-rose-100 text-rose-600 animate-pulse ring-2 ring-rose-400/40'
+                          : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                      }`}
+                    >
+                      {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+                    </button>
+                  )}
+
+                  <input
+                    type="text"
+                    value={userInput}
+                    onChange={(e) => setUserInput(e.target.value)}
+                    placeholder={
+                      isListening
+                        ? 'Escuchando en inglés... habla ahora'
+                        : 'Escribe tu respuesta en inglés...'
+                    }
+                    className="flex-1 min-w-0 px-2.5 sm:px-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none bg-transparent"
+                  />
+
+                  <button
+                    type="submit"
+                    disabled={!userInput.trim() || isTutorThinking}
+                    className="px-3.5 sm:px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 text-white text-sm font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    <span className="hidden sm:inline">Enviar</span>
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+              </div>
             </div>
           )}
 
